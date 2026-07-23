@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project 91 — UI Mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1F3A; --navy800:#12294D; --navy700:#1B3766; --navy100:#E8EDF5;
+    --pulse:#FF6A2B; --pulse-soft:#FFE9DE; --paper:#FAFBFD; --mist:#EEF1F6;
+    --ink:#0B1F3A; --ink-soft:#5A6B85; --go:#2FBF71; --warm:#E5484D; --white:#fff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#07152A;font-family:Inter,sans-serif;color:var(--white);padding:56px 40px}
+  h1{font-family:Sora;font-weight:800;font-size:34px;letter-spacing:-1.5px}
+  h1 .one{color:var(--pulse)}
+  .sub{color:rgba(255,255,255,.55);margin:10px 0 44px;font-size:15px;max-width:640px;line-height:1.6}
+  .grid{display:flex;flex-wrap:wrap;gap:44px}
+  .frame-wrap{display:flex;flex-direction:column;gap:14px}
+  .frame-label{font-family:Sora;font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5)}
+  .frame-label b{color:var(--pulse)}
+  .phone{width:300px;height:640px;border-radius:44px;background:#000;padding:10px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .screen{width:100%;height:100%;border-radius:36px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:24px;background:#000;border-radius:14px;z-index:9}
+  /* shared bits */
+  .light{background:var(--paper);color:var(--ink)}
+  .dark{background:var(--navy);color:var(--white)}
+  .pad{padding:56px 20px 0}
+  .h-display{font-family:Sora;font-weight:700;letter-spacing:-1px}
+  .muted{color:var(--ink-soft)} .dark .muted{color:rgba(255,255,255,.55)}
+  .card{background:#fff;border-radius:24px;padding:16px;box-shadow:0 6px 16px rgba(11,31,58,.06);margin-bottom:12px}
+  .card.navy{background:var(--navy800);color:#fff}
+  .btn{display:block;text-align:center;background:var(--pulse);color:#fff;font-family:Sora;font-weight:600;font-size:14px;border-radius:999px;padding:14px}
+  .btn.ghost{background:transparent;border:1.5px solid var(--navy100);color:var(--ink)}
+  .btn.navy{background:var(--navy)}
+  .btn.danger{background:var(--warm)}
+  .tabbar{margin-top:auto;background:#fff;border-top:1px solid var(--mist);display:flex;justify-content:space-around;padding:12px 6px 24px;font-size:10px;color:var(--ink-soft);text-align:center}
+  .tabbar span{display:block;font-size:18px;margin-bottom:3px;filter:grayscale(1);opacity:.55}
+  .tabbar .on{color:var(--pulse)} .tabbar .on span{filter:none;opacity:1}
+  /* pulse ring */
+  .ring{position:relative;width:52px;height:52px;flex:none}
+  .ring .av{position:absolute;inset:5px;border-radius:50%;background:var(--navy100);display:flex;align-items:center;justify-content:center;font-family:Sora;font-weight:600;color:var(--navy);font-size:16px}
+  .ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:2.5px solid var(--navy100)}
+  .ring.online::before{border-color:var(--navy700)}
+  .ring.live::before{border-color:var(--pulse);animation:beat .9s ease-in-out infinite}
+  .ring.warm::before{border-color:var(--go)}
+  @keyframes beat{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}
+  .row{display:flex;align-items:center;gap:12px}
+  .chip{display:inline-block;background:var(--mist);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:500;margin:0 6px 6px 0}
+  .eyebrow{font-size:10px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--pulse)}
+  .bar{height:10px;border-radius:99px;background:var(--mist);overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--go)}
+  /* splash */
+  .mark{font-family:Sora;font-weight:800;font-size:72px;letter-spacing:-4px}
+  .runline{width:150px;height:3px;background:var(--navy700);border-radius:2px;margin:10px auto;overflow:hidden;position:relative}
+  .runline i{position:absolute;width:56px;height:3px;background:var(--pulse);border-radius:2px;animation:run 1.2s ease-in-out infinite}
+  @keyframes run{from{left:-56px}to{left:150px}}
+  /* live screen */
+  .clock{font-family:Sora;font-weight:700;font-size:52px;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+  .stats{display:flex;justify-content:space-around;margin:18px 0 6px}
+  .stat b{font-family:Sora;font-size:21px;font-weight:700;display:block;letter-spacing:-.5px}
+  .stat span{font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.5)}
+  .lane{position:relative;height:58px;margin:16px 4px}
+  .lane .track{position:absolute;top:24px;left:0;right:0;height:4px;border-radius:2px;background:var(--navy700)}
+  .dot{position:absolute;top:17px;width:18px;height:18px;border-radius:50%;border:2px solid var(--navy)}
+  .dot.me{background:var(--pulse);animation:beat .9s ease-in-out infinite}
+  .dot.them{background:#fff;width:14px;height:14px;top:19px}
+  .dot-label{position:absolute;top:42px;font-size:9px;color:rgba(255,255,255,.7);transform:translateX(-30%)}
+  .cheers{display:flex;justify-content:center;gap:10px;margin:14px 0}
+  .cheer{width:52px;height:52px;border-radius:50%;background:var(--navy800);border:1px solid var(--navy700);display:flex;align-items:center;justify-content:center;font-size:22px}
+  .cheer.hot{background:var(--pulse);border-color:var(--pulse)}
+  .mic{width:38px;height:38px;border-radius:50%;background:var(--navy800);display:flex;align-items:center;justify-content:center;font-size:16px}
+  .duel{display:flex;height:12px;border-radius:99px;overflow:hidden}
+  .duel .a{background:var(--navy)} .duel .b{background:var(--pulse)}
+</style>
+</head>
+<body>
+  <h1>Project <span class="one">91</span> — High-fidelity mockups</h1>
+  <p class="sub">Design language: navy is the stage, paper is daytime, and orange appears <b>only</b> when something live and human is happening. Signature element: the pulse ring — a heartbeat around anyone who's out right now — and the shared lane, where Tokyo and London run side by side. Four stats maximum during a workout; presence outranks analytics.</p>
+
+  <div class="grid">
+
+    <!-- SPLASH -->
+    <div class="frame-wrap">
+      <div class="frame-label">01 · Splash</div>
+      <div class="phone"><div class="screen dark" style="align-items:center;justify-content:center;text-align:center"><div class="notch"></div>
+        <div class="mark">9<span style="color:var(--pulse)">1</span></div>
+        <div class="runline"><i></i></div>
+        <div style="color:rgba(255,255,255,.6);font-size:14px;font-weight:500;margin-top:12px">Never train alone again.</div>
+      </div></div>
+    </div>
+
+    <!-- HOME -->
+    <div class="frame-wrap">
+      <div class="frame-label">02 · Home — <b>who can I run with right now?</b></div>
+      <div class="phone"><div class="screen light"><div class="notch"></div>
+        <div class="pad" style="flex:1;overflow:hidden">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end">
+            <div>
+              <div class="h-display" style="font-size:22px">Good evening, Ken</div>
+              <div class="muted" style="font-size:12px;margin-top:2px">Yuki is out right now</div>
+            </div>
+            <div style="text-align:center"><div class="h-display" style="font-size:18px;color:var(--pulse)">12🔥</div><div class="muted" style="font-size:9px">day streak</div></div>
+          </div>
+          <div class="card navy" style="margin-top:14px">
+            <div style="font-family:Sora;font-weight:600;font-size:13px;margin-bottom:10px">Live right now</div>
+            <div class="row" style="gap:16px;margin-bottom:14px">
+              <div style="text-align:center"><div class="ring live"><div class="av">Y</div></div><div style="font-size:10px;margin-top:3px;color:rgba(255,255,255,.75)">Yuki</div></div>
+              <div style="text-align:center"><div class="ring warm"><div class="av">M</div></div><div style="font-size:10px;margin-top:3px;color:rgba(255,255,255,.75)">Marco</div></div>
+              <div style="text-align:center"><div class="ring online"><div class="av">A</div></div><div style="font-size:10px;margin-top:3px;color:rgba(255,255,255,.75)">Aisha</div></div>
+              <div style="text-align:center"><div class="ring"><div class="av">T</div></div><div style="font-size:10px;margin-top:3px;color:rgba(255,255,255,.75)">Tom</div></div>
+            </div>
+            <div class="btn">Join Yuki</div>
+          </div>
+          <div style="display:flex;gap:10px">
+            <div class="card" style="flex:1;text-align:center"><div style="font-size:19px">🗓️</div><div style="font-family:Sora;font-weight:600;font-size:12px">Schedule</div></div>
+            <div class="card" style="flex:1;text-align:center"><div style="font-size:19px">✉️</div><div style="font-family:Sora;font-weight:600;font-size:12px">Invite</div></div>
+          </div>
+          <div class="card">
+            <div style="font-family:Sora;font-weight:600;font-size:12px;margin-bottom:8px">How's the energy today?</div>
+            <div class="row" style="gap:8px">
+              <div style="width:38px;height:38px;border-radius:50%;background:var(--mist);display:flex;align-items:center;justify-content:center;font-size:17px">😴</div>
+              <div style="width:38px;height:38px;border-radius:50%;background:var(--mist);display:flex;align-items:center;justify-content:center;font-size:17px">🙂</div>
+              <div style="width:38px;height:38px;border-radius:50%;background:var(--pulse-soft);border:1.5px solid var(--pulse);display:flex;align-items:center;justify-content:center;font-size:17px">💪</div>
+              <div style="width:38px;height:38px;border-radius:50%;background:var(--mist);display:flex;align-items:center;justify-content:center;font-size:17px">🔥</div>
+            </div>
+          </div>
+          <div class="card row" style="align-items:flex-start"><div style="font-size:16px">🤖</div><div style="font-size:11px;line-height:1.5">Coach: your evening lines up with Yuki's London lunch break. Set up a 5 km together?</div></div>
+        </div>
+        <div class="tabbar"><div class="on"><span>🏠</span>Home</div><div><span>👥</span>Friends</div><div><span>🏃</span>Live</div><div><span>🏆</span>Challenges</div><div><span>👤</span>Profile</div></div>
+      </div></div>
+    </div>
+
+    <!-- LIVE SESSION -->
+    <div class="frame-wrap">
+      <div class="frame-label">03 · Live session — <b>the heart</b></div>
+      <div class="phone"><div class="screen dark"><div class="notch"></div>
+        <div class="pad" style="flex:1;display:flex;flex-direction:column">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-family:Sora;font-weight:600;font-size:12px;color:var(--pulse)">● LIVE · with Yuki</div>
+            <div class="mic">🎙️</div>
+          </div>
+          <div style="text-align:center;margin-top:26px">
+            <div class="clock">23:41</div>
+            <div style="font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.5)">together</div>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>4.12</b><span>km</span></div>
+            <div class="stat"><b>5'44"</b><span>pace</span></div>
+            <div class="stat"><b>148</b><span>bpm</span></div>
+            <div class="stat"><b>287</b><span>kcal</span></div>
+          </div>
+          <div class="lane">
+            <div class="track"></div>
+            <div class="dot me" style="left:62%"></div><div class="dot-label" style="left:62%">You · Tokyo</div>
+            <div class="dot them" style="left:57%"></div><div class="dot-label" style="left:57%;top:2px">Yuki · London</div>
+          </div>
+          <div style="text-align:center;font-family:Sora;font-weight:600;font-size:13px;color:var(--pulse);min-height:20px">🙌 Yuki high-fived you!</div>
+          <div style="margin-top:auto">
+            <div class="cheers">
+              <div class="cheer">📣</div><div class="cheer hot">🙌</div><div class="cheer">🔥</div><div class="cheer">😂</div>
+            </div>
+            <div class="btn danger" style="margin-bottom:26px">End workout</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- FRIENDS -->
+    <div class="frame-wrap">
+      <div class="frame-label">04 · Friends — presence + time zones</div>
+      <div class="phone"><div class="screen light"><div class="notch"></div>
+        <div class="pad" style="flex:1">
+          <div class="h-display" style="font-size:22px;margin-bottom:12px">Friends</div>
+          <div style="background:#fff;border:1px solid var(--navy100);border-radius:99px;padding:11px 16px;color:var(--ink-soft);font-size:13px;margin-bottom:12px">🔍 Search friends</div>
+          <div class="card row"><div class="ring live"><div class="av">Y</div></div><div style="flex:1"><div style="font-family:Sora;font-weight:600;font-size:13px">Yuki Tanaka</div><div class="muted" style="font-size:11px">London, UK · 1:12 PM her time</div></div><div style="font-size:10px;font-weight:600;color:var(--pulse)">● LIVE</div></div>
+          <div class="card row"><div class="ring warm"><div class="av">M</div></div><div style="flex:1"><div style="font-family:Sora;font-weight:600;font-size:13px">Marco Rossi</div><div class="muted" style="font-size:11px">Milan, IT · 2:12 PM his time</div></div><div style="font-size:10px;font-weight:500;color:var(--go)">warming up</div></div>
+          <div class="card row"><div class="ring online"><div class="av">A</div></div><div style="flex:1"><div style="font-family:Sora;font-weight:600;font-size:13px">Aisha Bello</div><div class="muted" style="font-size:11px">Lagos, NG · 2:12 PM her time</div></div><div style="font-size:10px;font-weight:500;color:var(--go)">online</div></div>
+          <div class="card row"><div class="ring"><div class="av">T</div></div><div style="flex:1"><div style="font-family:Sora;font-weight:600;font-size:13px">Tom Becker</div><div class="muted" style="font-size:11px">Austin, US · 7:12 AM his time</div></div><div class="muted" style="font-size:10px">away</div></div>
+          <div class="card" style="background:var(--pulse-soft)"><div style="font-size:11px"><b>Suggested:</b> Hana K. runs your pace, 1 h from your time zone, speaks 日本語 + EN.</div></div>
+          <div class="btn" style="margin-top:4px">Invite a friend</div>
+        </div>
+        <div class="tabbar"><div><span>🏠</span>Home</div><div class="on"><span>👥</span>Friends</div><div><span>🏃</span>Live</div><div><span>🏆</span>Challenges</div><div><span>👤</span>Profile</div></div>
+      </div></div>
+    </div>
+
+    <!-- CHALLENGES -->
+    <div class="frame-wrap">
+      <div class="frame-label">05 · Challenges</div>
+      <div class="phone"><div class="screen light"><div class="notch"></div>
+        <div class="pad" style="flex:1">
+          <div class="h-display" style="font-size:22px;margin-bottom:12px">Challenges</div>
+          <div class="card">
+            <div class="eyebrow">Global</div>
+            <div style="font-family:Sora;font-weight:600;font-size:16px;margin:4px 0">Tokyo vs London</div>
+            <div class="muted" style="font-size:11px;margin-bottom:8px">City distance duel. Every km counts for your side.</div>
+            <div class="duel"><div class="a" style="flex:48"></div><div class="b" style="flex:46"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:600;margin-top:5px"><span style="color:var(--navy)">Tokyo 48k km</span><span style="color:var(--pulse)">London 46k km</span></div>
+          </div>
+          <div class="card">
+            <div class="eyebrow">Seasonal</div>
+            <div style="font-family:Sora;font-weight:600;font-size:15px;margin:4px 0">Run Around Japan</div>
+            <div class="muted" style="font-size:11px;margin-bottom:8px">2,900 km as a community before the season ends.</div>
+            <div class="bar"><i style="width:62%"></i></div>
+          </div>
+          <div class="card">
+            <div class="eyebrow">Weekly</div>
+            <div style="font-family:Sora;font-weight:600;font-size:15px;margin:4px 0">Friendship Challenge</div>
+            <div class="muted" style="font-size:11px;margin-bottom:8px">Three live workouts with the same friend this week.</div>
+            <div class="bar"><i style="width:33%"></i></div>
+          </div>
+          <div class="card">
+            <div class="eyebrow">Corporate</div>
+            <div style="font-family:Sora;font-weight:600;font-size:15px;margin:4px 0">Office Wellness League</div>
+            <div class="muted" style="font-size:11px;margin-bottom:8px">Teams of five. Minutes moved together, not speed.</div>
+            <div class="bar"><i style="width:41%"></i></div>
+          </div>
+        </div>
+        <div class="tabbar"><div><span>🏠</span>Home</div><div><span>👥</span>Friends</div><div><span>🏃</span>Live</div><div class="on"><span>🏆</span>Challenges</div><div><span>👤</span>Profile</div></div>
+      </div></div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="frame-wrap">
+      <div class="frame-label">06 · Profile</div>
+      <div class="phone"><div class="screen light"><div class="notch"></div>
+        <div class="pad" style="flex:1;text-align:center">
+          <div class="ring online" style="width:80px;height:80px;margin:0 auto"><div class="av" style="font-size:26px">K</div></div>
+          <div class="h-display" style="font-size:19px;margin-top:8px">Ken Watanabe</div>
+          <div class="muted" style="font-size:11px">Runs to stay close to people, not to beat them.</div>
+          <div style="font-size:11px;font-weight:600;color:var(--pulse);margin:4px 0 12px">Level 7 · 3,420 XP</div>
+          <div class="card row" style="justify-content:space-around;text-align:center">
+            <div><div class="h-display" style="font-size:17px">12</div><div class="muted" style="font-size:10px">streak</div></div>
+            <div><div class="h-display" style="font-size:17px">86</div><div class="muted" style="font-size:10px">workouts</div></div>
+            <div><div class="h-display" style="font-size:17px">14</div><div class="muted" style="font-size:10px">friends</div></div>
+          </div>
+          <div class="card" style="text-align:left">
+            <div style="font-family:Sora;font-weight:600;font-size:12px;margin-bottom:8px">Badges</div>
+            <span class="chip">🌅 Early Bird</span><span class="chip">🌏 Cross-Continent</span><span class="chip">🔥 14-Day Streak</span><span class="chip">🤝 First Duo</span>
+          </div>
+          <div class="card navy" style="text-align:left">
+            <div style="font-family:Sora;font-weight:600;font-size:13px">Project 91 Premium</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.7);margin:4px 0">Unlimited groups · AI coach · virtual races</div>
+            <div style="font-family:Sora;font-weight:600;font-size:12px;color:var(--pulse)">See what's included →</div>
+          </div>
+        </div>
+        <div class="tabbar"><div><span>🏠</span>Home</div><div><span>👥</span>Friends</div><div><span>🏃</span>Live</div><div><span>🏆</span>Challenges</div><div class="on"><span>👤</span>Profile</div></div>
+      </div></div>
+    </div>
+
+    <!-- ONBOARDING -->
+    <div class="frame-wrap">
+      <div class="frame-label">07 · Onboarding (step 3 of 6)</div>
+      <div class="phone"><div class="screen light"><div class="notch"></div>
+        <div class="pad" style="flex:1;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-size:52px">🫂</div>
+          <div class="h-display" style="font-size:24px;margin:12px 0 8px">Find your people</div>
+          <div class="muted" style="font-size:14px;line-height:1.6">Invite friends by link, or let us match you with runners in your pace and time zone.</div>
+        </div>
+        <div style="padding:0 20px 34px">
+          <div style="display:flex;gap:5px;justify-content:center;margin-bottom:14px">
+            <i style="width:7px;height:7px;border-radius:4px;background:var(--mist)"></i>
+            <i style="width:7px;height:7px;border-radius:4px;background:var(--mist)"></i>
+            <i style="width:20px;height:7px;border-radius:4px;background:var(--pulse)"></i>
+            <i style="width:7px;height:7px;border-radius:4px;background:var(--mist)"></i>
+            <i style="width:7px;height:7px;border-radius:4px;background:var(--mist)"></i>
+            <i style="width:7px;height:7px;border-radius:4px;background:var(--mist)"></i>
+          </div>
+          <div class="btn">Continue</div>
+          <div class="muted" style="text-align:center;font-size:12px;margin-top:10px">Skip for now</div>
+        </div>
+      </div></div>
+    </div>
+
+  </div>
+</body>
+</html>
